@@ -78,6 +78,11 @@ Check syntax across all PHP files:
 find index.php app views tests -name '*.php' -exec php -l {} +
 ```
 
+## Credits & Icon Attribution
+
+- **Technology & framework logos**: Official full-color SVG logos bundled locally under `assets/icons/tech/` from [Coloured Icons](https://github.com/dheereshag/coloured-icons) (`v1.9.7`, MIT License — see `assets/icons/tech/LICENSE-COLOURED-ICONS.txt`).
+- **Offline-first rendering**: All logos are served locally via `<img>` elements (`object-fit: contain`) with zero external CDN dependency, and fall back to `assets/icons/tech/folder.svg` for unknown technologies.
+
 ## Troubleshooting
 
 - **Git shows `Unavailable` or ownership errors**: `GitInspector` passes `-c safe.directory=<repo>` automatically, so verify the web server user (`www-data`) has read/execute (`o+rx`) permissions on the project's `.git` directory.

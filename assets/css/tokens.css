@@ -12,12 +12,17 @@
   --ink-secondary: #A0A8B4;
   --ink-muted: #707986;
 
-  /* Restrained electric-lime accent */
-  --accent: #B9F64A;
-  --accent-hover: #CAFA6B;
-  --accent-ink: #0F1406;
-  --accent-soft: rgba(185, 246, 74, 0.12);
-  --accent-border: rgba(185, 246, 74, 0.36);
+  /* Localhost brand tokens */
+  --brand-cyan: #00D5F2;
+  --brand-violet: #762BFF;
+  --brand-navy: #080D20;
+
+  /* Restrained brand accent for primary actions & focus */
+  --accent: #00D5F2;
+  --accent-hover: #2EE2FA;
+  --accent-ink: #080D20;
+  --accent-soft: rgba(0, 213, 242, 0.12);
+  --accent-border: rgba(0, 213, 242, 0.38);
 
   /* Semantic health colors (reserved for genuine states) */
   --ok: #34D399;
@@ -57,12 +62,12 @@
   --ink-secondary: #4D5562;
   --ink-muted: #6E7785;
 
-  /* High-contrast electric-lime tuned for daylight readability */
-  --accent: #4D7C0F;
-  --accent-hover: #3F6212;
+  /* High-contrast cyan-violet brand accent tuned for light surfaces */
+  --accent: #007A99;
+  --accent-hover: #00647D;
   --accent-ink: #FFFFFF;
-  --accent-soft: rgba(132, 204, 22, 0.16);
-  --accent-border: rgba(77, 124, 15, 0.42);
+  --accent-soft: rgba(0, 213, 242, 0.14);
+  --accent-border: rgba(118, 43, 255, 0.34);
 
   --ok: #0F7A52;
   --ok-soft: rgba(16, 185, 129, 0.12);

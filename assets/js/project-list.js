@@ -150,12 +150,12 @@
       const primaryId = p.primary_tech || (techs[0] ? techs[0].id : 'unknown');
       const stackSummary = iconsApi ? iconsApi.formatStackSummary(p) : (p.stack + ' project');
       const primaryIconHtml = iconsApi
-        ? iconsApi.renderTechIcon(primaryId, { size: 20, className: 'tech-svg', title: stackSummary })
+        ? iconsApi.renderTechIcon(primaryId, { size: 32, className: 'tech-icon-wrap tech-icon-primary', title: stackSummary })
         : '';
       const secondaryTechs = techs.slice(1).filter(t => t.role !== 'inferred').slice(0, 3);
       const secondaryHtml = iconsApi && secondaryTechs.length > 0
         ? `<span class="tech-secondary-strip" aria-label="Additional technologies">${secondaryTechs.map(t =>
-            `<span class="tech-mini-badge" title="${escapeHtml(t.name)}">${iconsApi.renderTechIcon(t.id, { size: 13, className: 'tech-svg', title: t.name })}</span>`
+            iconsApi.renderTechIcon(t.id, { size: 20, className: 'tech-icon-wrap tech-icon-secondary', title: t.name })
           ).join('')}</span>`
         : '';
 
@@ -164,11 +164,12 @@
           <div class="card-head">
             <div class="card-title-group">
               <div class="card-title-row">
-                <span class="tech-tile" title="${escapeHtml(stackSummary)}">${primaryIconHtml}</span>
+                ${primaryIconHtml}
                 <h2 class="card-name" title="${escapeHtml(p.display_name || p.name)}">${escapeHtml(p.display_name || p.name)}</h2>
                 ${tags.join('')}
               </div>
               <div class="card-subrow">
+                <span class="stack-dot" style="background:${escapeHtml(p.stack_color)}" aria-hidden="true"></span>
                 <span class="card-stack-label">${escapeHtml(p.stack)}</span>
                 ${secondaryHtml}
                 <span class="card-url" title="${escapeHtml(p.url)}">${escapeHtml(p.display_url)}</span>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <defs>
+    <linearGradient id="lh-ld-border" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D5F2"/>
+      <stop offset="100%" stop-color="#762BFF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2 2) scale(0.6875)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#080D20" stroke="url(#lh-ld-border)" stroke-width="2"/>
+    <path d="M 12 27 C 14 14 25 7.5 37.5 9.2 C 44.5 10.2 50 14.5 52.2 20.5" stroke="#00D5F2" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 46.8 19.6 L 52.8 21.4 L 51.8 15.2" stroke="#00D5F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 52 37 C 50 50 39 56.5 26.5 54.8 C 19.5 53.8 14 49.5 11.8 43.5" stroke="#762BFF" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 17.2 44.4 L 11.2 42.6 L 12.2 48.8" stroke="#762BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="19" y="19.5" width="26" height="9.5" rx="2.5" fill="#101A38" stroke="#00D5F2" stroke-width="1.5"/>
+    <circle cx="23.8" cy="24.25" r="1.7" fill="#00D5F2"/>
+    <circle cx="29" cy="24.25" r="1.7" fill="#762BFF"/>
+    <line x1="34" y1="24.25" x2="41.2" y2="24.25" stroke="#6884B5" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="19" y="32" width="26" height="12.5" rx="2.5" fill="#101A38" stroke="#762BFF" stroke-width="1.5"/>
+    <path d="M 24 35.6 L 28.4 38.25 L 24 40.9" stroke="#00D5F2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="31.2" y1="40.9" x2="39" y2="40.9" stroke="#F2F4F7" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+  <text x="58" y="32" fill="#080D20" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.2">Localhost</text>
+</svg>

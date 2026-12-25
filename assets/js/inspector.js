@@ -142,7 +142,7 @@
           <ul class="tech-stack-list">
             ${detectedTechs.map(t => `
               <li class="tech-stack-item">
-                <span class="tech-tile tech-tile-sm">${iconsApi ? iconsApi.renderTechIcon(t.id, { size: 17, className: 'tech-svg', title: t.name }) : ''}</span>
+                ${iconsApi ? iconsApi.renderTechIcon(t.id, { size: 28, className: 'tech-icon-wrap', title: t.name }) : ''}
                 <div class="tech-stack-copy">
                   <div class="tech-stack-head">
                     <strong>${escapeHtml(t.name)}</strong>

@@ -13,13 +13,23 @@ $host = (string)($initialPayload['host'] ?? 'localhost');
 $root = (string)($initialPayload['root'] ?? '/var/www/html');
 $phpVersion = (string)($initialPayload['php_version'] ?? PHP_VERSION);
 $initialJson = Response::encodeForScript($initialPayload);
+$assetDir = dirname(__DIR__);
+$assetUrl = static function (string $relPath) use ($assetDir): string {
+    $full = $assetDir . '/' . ltrim($relPath, '/');
+    $ver = is_file($full) ? (string)(@filemtime($full) ?: 1) : '1';
+    return $relPath . '?v=' . $ver;
+};
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= Response::escapeHtml($host) ?> — Developer Command Center</title>
+<title>Localhost — Developer Command Center</title>
+<meta name="description" content="Local developer command center — auto-discovered projects, Git health, and local services.">
+<meta name="theme-color" content="#080D20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="<?= Response::escapeHtml($assetUrl('assets/branding/favicon.svg')) ?>">
 <script>
   (function () {
     var saved = localStorage.getItem('localhost-theme');
@@ -27,9 +37,9 @@ $initialJson = Response::encodeForScript($initialPayload);
     document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/tokens.css')) ?>">
+<link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/layout.css')) ?>">
+<link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/components.css')) ?>">
 </head>
 <body>
   <a href="#projects-container" class="skip-link">Skip to projects</a>
@@ -37,10 +47,17 @@ $initialJson = Response::encodeForScript($initialPayload);
   <header class="topbar" role="banner">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img
+          class="brand-symbol"
+          src="<?= Response::escapeHtml($assetUrl('assets/branding/localhost-symbol.svg')) ?>"
+          width="36"
+          height="36"
+          alt=""
+          decoding="async"
+        >
         <div class="brand-copy">
           <div class="brand-row">
-            <h1 class="brand-title"><?= Response::escapeHtml($host) ?></h1>
+            <h1 class="brand-title">Localhost</h1>
             <span class="brand-path"><?= Response::escapeHtml($root) ?></span>
           </div>
           <p class="brand-subtitle">Local developer command center — auto-discovered projects, Git health, and local services.</p>
@@ -218,10 +235,10 @@ $initialJson = Response::encodeForScript($initialPayload);
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script id="initial-workspace-data" type="application/json"><?= $initialJson ?></script>
-  <script src="assets/js/tech-icons.js" defer></script>
-  <script src="assets/js/inspector.js" defer></script>
-  <script src="assets/js/command-palette.js" defer></script>
-  <script src="assets/js/project-list.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
+  <script src="<?= Response::escapeHtml($assetUrl('assets/js/tech-icons.js')) ?>" defer></script>
+  <script src="<?= Response::escapeHtml($assetUrl('assets/js/inspector.js')) ?>" defer></script>
+  <script src="<?= Response::escapeHtml($assetUrl('assets/js/command-palette.js')) ?>" defer></script>
+  <script src="<?= Response::escapeHtml($assetUrl('assets/js/project-list.js')) ?>" defer></script>
+  <script src="<?= Response::escapeHtml($assetUrl('assets/js/app.js')) ?>" defer></script>
 </body>
 </html>

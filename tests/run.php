@@ -111,7 +111,7 @@ try {
     test('ProjectDetector identifies frameworks, languages, multi-tech stacks, avoids name-only false positives, and caches results', function () use ($tmpBase) {
         $det = new ProjectDetector($tmpBase . '/det_cache');
 
-        // WordPress + PHP (WordPress must be primary; must NOT classify as MySQL merely for wpdb)
+        // WordPress (WordPress is primary; does NOT add redundant generic PHP or MySQL badges unless composer.json exists)
         $wp = $tmpBase . '/det_wp';
         mkdir($wp . '/wp-includes', 0755, true);
         mkdir($wp . '/wp-content', 0755, true);
@@ -121,8 +121,7 @@ try {
         assertSame('WordPress', $wpRes['stack']);
         assertSame('wordpress', $wpRes['primary_tech']);
         $wpIds = array_column($wpRes['technologies'], 'id');
-        assertTrue(in_array('php', $wpIds, true), 'WordPress should include PHP as secondary');
-        assertTrue(!in_array('mysql', $wpIds, true), 'WordPress should not be classified as MySQL merely for wpdb');
+        assertSame(['wordpress'], $wpIds, 'WordPress without composer.json should show clean WordPress primary');
 
         // PHP app with ext-pdo_mysql: PHP is primary detected, MySQL is marked inferred (not primary)
         $phpDb = $tmpBase . '/det_php_db';

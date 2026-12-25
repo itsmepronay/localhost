@@ -453,30 +453,8 @@
   flex-shrink: 0;
 }
 
-/* Technology Icons */
-.tech-tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--surface-inset);
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.tech-tile-sm {
-  width: 28px;
-  height: 28px;
-}
-
-.view-list .tech-tile {
-  width: 26px;
-  height: 26px;
-}
-
-.tech-svg {
+/* Technology Icons (unboxed full-color local SVGs: 32px primary, 20px secondary) */
+.tech-icon-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -484,10 +462,36 @@
   flex-shrink: 0;
 }
 
-.tech-svg svg {
+.tech-icon-primary {
+  width: 32px;
+  height: 32px;
+}
+
+.tech-icon-secondary {
+  width: 20px;
+  height: 20px;
+}
+
+.view-list .tech-icon-primary,
+.view-list .tech-icon-primary .tech-logo {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.tech-logo {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .tech-logo-on-light {
+  display: none;
+}
+
+[data-theme="light"] .tech-logo-on-dark {
+  display: none;
 }
 
 .card-stack-label {
@@ -498,18 +502,7 @@
 .tech-secondary-strip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
-
-.tech-mini-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background: var(--surface-inset);
-  border: 1px solid var(--border);
+  gap: 6px;
 }
 
 .tech-stack-list {

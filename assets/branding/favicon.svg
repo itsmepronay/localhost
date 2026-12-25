@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="lh-fav-grad" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D5F2"/>
+      <stop offset="100%" stop-color="#762BFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7.5" fill="#080D20" stroke="url(#lh-fav-grad)" stroke-width="1.8"/>
+  <!-- Simplified bold loopback arc for 16px/32px legibility -->
+  <path d="M 7 13 C 8.5 7.5 14 5.5 19.5 6.8 C 22.8 7.5 24.8 9.6 25.6 12" stroke="#00D5F2" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M 25 19 C 23.5 24.5 18 26.5 12.5 25.2 C 9.2 24.5 7.2 22.4 6.4 20" stroke="#762BFF" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Bold >_ prompt -->
+  <path d="M 10.5 13 L 14.5 16 L 10.5 19" stroke="#00D5F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="16.8" y1="19" x2="22" y2="19" stroke="#E6F4FF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

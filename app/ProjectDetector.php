@@ -211,7 +211,6 @@ final class ProjectDetector
                 $hasWpConfig ? 'wp-config.php' : null,
             ]);
             $addTech('wordpress', 100, 'high', implode(', ', $ev), 'detected');
-            $addTech('php', 40, 'high', 'WordPress PHP runtime', 'detected');
         }
 
         // Laravel: artisan + bootstrap/app.php or laravel/framework in composer.json
@@ -299,14 +298,14 @@ final class ProjectDetector
         if ($this->isAdminerTool($projectPath) || (is_file($projectPath . '/config.sample.inc.php') && is_dir($projectPath . '/libraries'))) {
             $isUtility = true;
             $addTech('mysql', 97, 'high', 'Database administration tool');
-            $addTech('php', 40, 'high', 'PHP entry point');
         }
 
         // --- 2. Languages, Runtimes & Databases ---
 
-        // PHP
+        // PHP (avoid adding generic PHP badge to WordPress/Adminer unless they also have composer.json)
         $hasPhpEntry = is_file($projectPath . '/index.php') || is_file($projectPath . '/public/index.php') || is_file($projectPath . '/public/api/contact.php') || is_file($projectPath . '/dist/api/contact.php');
-        if ($hasComposer || $hasPhpEntry) {
+        $phpAlreadyImplied = isset($found['wordpress']) || $isUtility;
+        if ($hasComposer || ($hasPhpEntry && !$phpAlreadyImplied)) {
             $ev = $hasComposer ? 'composer.json' : ($this->firstExistingFile($projectPath, ['index.php', 'public/index.php', 'public/api/contact.php', 'dist/api/contact.php']) ?? 'PHP files');
             $addTech('php', 50, 'high', $ev);
         }
