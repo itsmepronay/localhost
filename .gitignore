@@ -1,0 +1,7 @@
+# Ignore all sub-projects, server tools, and host files in /var/www/html
+/*
+
+# Track only the localhost workspace dashboard files
+!.gitignore
+!README.md
+!index.php
