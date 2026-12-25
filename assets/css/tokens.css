@@ -1,0 +1,98 @@
+/* Design Tokens — Charcoal surfaces + restrained electric-lime accents */
+:root {
+  color-scheme: dark;
+  --bg: #0F1114;
+  --surface: #16191D;
+  --surface-elevated: #1D2127;
+  --surface-hover: #22272F;
+  --surface-inset: #111418;
+  --border: #282D35;
+  --border-strong: #373E49;
+  --ink: #F2F4F7;
+  --ink-secondary: #A0A8B4;
+  --ink-muted: #707986;
+
+  /* Restrained electric-lime accent */
+  --accent: #B9F64A;
+  --accent-hover: #CAFA6B;
+  --accent-ink: #0F1406;
+  --accent-soft: rgba(185, 246, 74, 0.12);
+  --accent-border: rgba(185, 246, 74, 0.36);
+
+  /* Semantic health colors (reserved for genuine states) */
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.13);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --neutral-soft: rgba(160, 168, 180, 0.12);
+
+  --scrim: rgba(7, 9, 12, 0.66);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --transition-fast: 120ms ease;
+  --transition-med: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-hover: #F8F9FA;
+  --surface-inset: #F1F3F5;
+  --border: #E2E5EA;
+  --border-strong: #CBD1DA;
+  --ink: #14171C;
+  --ink-secondary: #4D5562;
+  --ink-muted: #6E7785;
+
+  /* High-contrast electric-lime tuned for daylight readability */
+  --accent: #4D7C0F;
+  --accent-hover: #3F6212;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(132, 204, 22, 0.16);
+  --accent-border: rgba(77, 124, 15, 0.42);
+
+  --ok: #0F7A52;
+  --ok-soft: rgba(16, 185, 129, 0.12);
+  --warn: #B45309;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #DC2626;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --neutral-soft: rgba(100, 116, 139, 0.11);
+
+  --scrim: rgba(15, 17, 20, 0.36);
+  --shadow-sm: 0 1px 2px rgba(15, 17, 20, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 17, 20, 0.08);
+  --shadow-lg: 0 18px 44px rgba(15, 17, 20, 0.16);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #4A5260;
+    --border-strong: #6B7688;
+  }
+  [data-theme="light"] {
+    --border: #9CA3AF;
+    --border-strong: #4B5563;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

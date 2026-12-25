@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Optional local configuration overrides.
+ * Copy this file to config.local.php (ignored by Git) to customize behavior.
+ */
+return [
+    // Timezone used for commit and refresh timestamps
+    'timezone' => 'Asia/Kolkata',
+
+    // Desktop editor URI scheme (e.g. 'vscode://file', 'cursor://file')
+    'editor_scheme' => 'vscode://file',
+    'editor_name' => 'VS Code',
+
+    // Localhost-only access by default. Keep false unless you set a strong remote_auth_token.
+    'allow_remote_access' => false,
+    'remote_auth_token' => null,
+
+    // Optional local service health checks. Set to [] to disable monitoring.
+    'services' => [
+        [
+            'id' => 'nginx',
+            'name' => 'Nginx',
+            'type' => 'tcp_port',
+            'host' => '127.0.0.1',
+            'port' => 80,
+            'description' => 'Local HTTP server listening on port 80',
+        ],
+        [
+            'id' => 'php-fpm',
+            'name' => 'PHP-FPM 8.3',
+            'type' => 'unix_socket',
+            'path' => '/run/php/php8.3-fpm.sock',
+            'description' => 'FastCGI process manager Unix socket',
+        ],
+        [
+            'id' => 'mysql',
+            'name' => 'MySQL / MariaDB',
+            'type' => 'tcp_port',
+            'host' => '127.0.0.1',
+            'port' => 3306,
+            'description' => 'Local relational database on port 3306',
+        ],
+    ],
+];

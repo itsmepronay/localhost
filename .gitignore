@@ -1,7 +1,16 @@
-# Ignore all sub-projects, server tools, and host files in /var/www/html
+# Ignore all sub-projects, server tools, and local runtime state in /var/www/html
 /*
 
-# Track only the localhost workspace dashboard files
+# Track only the Localhost Developer Command Center files
 !.gitignore
 !README.md
+!config.local.php.example
 !index.php
+!app/
+!views/
+!assets/
+!tests/
+
+# Never track local overrides or runtime storage
+config.local.php
+storage/
