@@ -54,20 +54,18 @@
     const cls = (opts && opts.className) || 'tech-icon-wrap';
     const title = (opts && opts.title) || meta.name;
     const safeTitle = escapeAttr(title);
-    const onErr = `this.onerror=null;this.src='${FALLBACK_SRC}';`;
-
     if (meta.dark === meta.light) {
       const src = BASE + meta.dark;
       return `<span class="${cls}" style="width:${size}px;height:${size}px;" title="${safeTitle}">` +
-        `<img class="tech-logo" src="${src}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" onerror="${onErr}">` +
+        `<img class="tech-logo" src="${src}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" data-fallback-src="${FALLBACK_SRC}">` +
         `</span>`;
     }
 
     const darkSrc = BASE + meta.dark;
     const lightSrc = BASE + meta.light;
     return `<span class="${cls}" style="width:${size}px;height:${size}px;" title="${safeTitle}">` +
-      `<img class="tech-logo tech-logo-on-dark" src="${darkSrc}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" onerror="${onErr}">` +
-      `<img class="tech-logo tech-logo-on-light" src="${lightSrc}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" onerror="${onErr}">` +
+      `<img class="tech-logo tech-logo-on-dark" src="${darkSrc}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" data-fallback-src="${FALLBACK_SRC}">` +
+      `<img class="tech-logo tech-logo-on-light" src="${lightSrc}" width="${size}" height="${size}" alt="${safeTitle}" loading="eager" decoding="async" data-fallback-src="${FALLBACK_SRC}">` +
       `</span>`;
   }
 

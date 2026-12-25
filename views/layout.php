@@ -30,13 +30,7 @@ $assetUrl = static function (string $relPath) use ($assetDir): string {
 <meta name="theme-color" content="#080D20" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="<?= Response::escapeHtml($assetUrl('assets/branding/favicon.svg')) ?>">
-<script>
-  (function () {
-    var saved = localStorage.getItem('localhost-theme');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-  })();
-</script>
+<script src="<?= Response::escapeHtml($assetUrl('assets/js/theme-init.js')) ?>"></script>
 <link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/tokens.css')) ?>">
 <link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/layout.css')) ?>">
 <link rel="stylesheet" href="<?= Response::escapeHtml($assetUrl('assets/css/components.css')) ?>">

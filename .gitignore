@@ -3,6 +3,8 @@
 
 # Track only the Localhost Developer Command Center files
 !.gitignore
+!LICENSE
+!SECURITY.md
 !README.md
 !config.local.php.example
 !index.php

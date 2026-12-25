@@ -586,6 +586,14 @@
     }
   });
 
+  // CSP-safe fallback handler for any missing technology SVG asset
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img && img.tagName === 'IMG' && img.dataset && img.dataset.fallbackSrc && img.getAttribute('src') !== img.dataset.fallbackSrc) {
+      img.setAttribute('src', img.dataset.fallbackSrc);
+    }
+  }, true);
+
   // Initial boot
   renderThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
   renderStackOptions();

@@ -41,7 +41,7 @@ A lightweight, modular PHP/HTML/CSS/vanilla JS developer dashboard for `/var/www
 - **Automatic Project Discovery**: Lists every project folder in `/var/www/html` automatically while excluding internal dashboard directories (`app`, `views`, `assets`, `tests`, `storage`) and dotfiles.
 - **Project Health Center**: Classifies Git repositories accurately into `clean`, `modified`, `untracked`, `ahead`, `behind`, `diverged`, `no_upstream`, `no_remote`, or `unavailable`. Explicitly notes that ahead/behind counts are based on locally cached remote-tracking refs.
 - **Last Git Push Tracking**: Inspects `.git/logs/refs/remotes/` for exact `update by push` timestamps, branches, commit SHAs, authors, and messages, with fallback to cached remote refs or local `HEAD`.
-- **Nginx Virtual Host Mapping**: Automatically detects custom `server_name` blocks in `/etc/nginx/sites-enabled/*` (e.g., `velocityark` → `http://velocityark.local/`).
+- **Nginx Virtual Host Mapping**: Automatically detects custom `server_name` blocks in `/etc/nginx/sites-enabled/*` (e.g., `example-app` → `http://example.local/`).
 - **Project Preferences**: Favorite, pin, add display aliases, write personal notes, and mark projects as `active`, `paused`, or `archived` (persisted in `storage/preferences.json`, with browser `localStorage` fallback if `storage/` is not writable).
 - **Command Palette (`Ctrl+K` / `Cmd+K`)**: Keyboard-driven search across projects, URLs, paths, filters, layout switching, theme toggling, and refresh.
 - **Local Service Monitoring**: Distinguishes between TCP listening ports, Unix sockets, and loopback HTTP health checks without fabricating status.

@@ -251,8 +251,8 @@ server {
 server {
     listen 80;
     # server_name commented.local;
-    server_name velocityark.local;
-    root /var/www/html/velocityark/dist;
+    server_name example.local;
+    root /var/www/html/example-app/dist;
 }
 server {
     listen 443 ssl;
@@ -261,7 +261,7 @@ server {
 }
 NGINX;
         $map = $disc->parseServerBlocks($conf, '/var/www/html/');
-        assertSame('http://velocityark.local/', $map['velocityark'] ?? null);
+        assertSame('http://example.local/', $map['example-app'] ?? null);
         assertSame('https://secure.local/', $map['secureapp'] ?? null);
         assertSame(2, count($map));
     });

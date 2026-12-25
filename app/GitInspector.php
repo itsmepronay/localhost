@@ -83,7 +83,9 @@ final class GitInspector
 
         // Upstream tracking branch & ahead/behind against locally cached tracking ref
         $upstreamRes = $this->runGit($projectPath, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}']);
-        $upstreamBranch = $upstreamRes['ok'] && $upstreamRes['out'] !== '' ? $upstreamRes['out'] : null;
+        $upstreamBranch = ($upstreamRes['ok'] && $upstreamRes['out'] !== '' && !str_starts_with($upstreamRes['out'], '-'))
+            ? $upstreamRes['out']
+            : null;
 
         $ahead = 0;
         $behind = 0;
@@ -232,13 +234,14 @@ final class GitInspector
         }
 
         // Recent commits
-        $logTarget = $upstreamBranch ?? 'HEAD';
+        $logTarget = ($upstreamBranch !== null && !str_starts_with($upstreamBranch, '-')) ? $upstreamBranch : 'HEAD';
         $recentRes = $this->runGit($projectPath, [
             'log',
             '-n',
             '6',
             '--format=%h%x1f%H%x1f%an%x1f%ct%x1f%s',
             $logTarget,
+            '--',
         ]);
         $recentCommits = [];
         if ($recentRes['ok'] && $recentRes['out'] !== '') {
